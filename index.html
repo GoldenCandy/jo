@@ -6,24 +6,81 @@
 <meta name="robots" content="noindex">
 <title>You cracked the code!</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #14231c; color: #f6efe0; font-family: Georgia, serif; }
-  main { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; background: #14231c; }
-  h1 { margin: 0; font-size: 34px; font-weight: 400; }
-  button { font: inherit; font-size: 20px; padding: 16px 30px; border: 0; border-radius: 8px; background: #d9483b; color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible { outline: 3px solid #f6efe0; outline-offset: 4px; }
-  #speler, #speler iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  :root { --ink: #0c1a22; --panel: #12252f; --line: #24414e; --text: #e8f1ef; --dim: #93adb3; --heart: #ff6370; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--text); font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+  main { position: fixed; inset: 0; z-index: 2; overflow: auto; display: flex; background: var(--ink); padding: 20px; }
+  .in { margin: auto; width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 26px; }
+  .monitor { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 14px; color: var(--dim); border-bottom: 1px solid var(--line); }
+  .top b { color: var(--heart); font-weight: 400; }
+  svg { display: block; width: 100%; height: 92px; }
+  .trace { fill: none; stroke: var(--heart); stroke-width: 2.5; stroke-linejoin: round; animation: loop 2.124s linear infinite; }
+  @keyframes loop { to { transform: translateX(-600px); } }
+  #log { margin: 0; padding: 14px 16px 16px; min-height: 13.2em; font: inherit; font-size: 15px; line-height: 1.65; white-space: pre-wrap; border-top: 1px solid var(--line); }
+  #log .c { color: var(--dim); }
+  #log .h { color: var(--heart); }
+  .prize { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  h1 { margin: 0; font-size: clamp(24px, 6.4vw, 38px); font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .prize p { margin: 0; font-size: 16px; color: var(--dim); }
+  button { font: inherit; font-size: 19px; font-weight: 600; padding: 16px 28px; border: 0; border-radius: 8px; background: var(--heart); color: #2a0509; cursor: pointer; animation: beat 1.062s ease-out infinite; }
+  button:hover { background: #ff7f89; }
+  button:disabled { opacity: .5; cursor: default; animation: none; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+  @keyframes beat { 0%, 45%, 100% { transform: scale(1); } 12% { transform: scale(1.05); } }
+  #na { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  #speler { flex: 1; min-height: 0; background: #000; }
+  #speler iframe { display: block; width: 100%; height: 100%; border: 0; }
+  #rapport { padding: 16px 20px 20px; border-top: 2px solid var(--heart); }
+  #rapport dl { margin: 0 auto; max-width: 620px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 18px; font-size: 15px; line-height: 1.45; }
+  dt { color: var(--dim); } dd { margin: 0; }
   body.open main { display: none; }
+  @media (prefers-reduced-motion: reduce) { .trace, button { animation: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>You cracked the code!</h1>
-  <button id="open" disabled>Loading…</button>
-  <p style="margin:0;font-size:18px">(Turn sound on!)</p>
-</main>
-<div id="speler"><div id="video"></div></div>
+<main><div class="in">
+  <div class="monitor">
+    <div class="top"><span>Patient: Dr. Jo</span><b>&#9829;&#xFE0E; 113 bpm</b></div>
+    <svg viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><path class="trace" id="trace"/></svg>
+    <pre id="log" aria-label="Terminal"></pre>
+  </div>
+  <div class="prize">
+    <h1>You cracked the code!</h1>
+    <button id="open" disabled>Loading…</button>
+    <p>(Turn sound on!)</p>
+  </div>
+</div></main>
+<div id="na">
+  <div id="speler"><div id="video"></div></div>
+  <div id="rapport"><dl>
+    <dt>Finding</dt><dd>Little brother now hacks for a living</dd>
+    <dt>Severity</dt><dd>10.0, critical</dd>
+    <dt>Root cause</dt><dd>You, Jo</dd>
+    <dt>Status</dt><dd>Won't fix. Thank you for everything. Tobias</dd>
+  </dl></div>
+</div>
 <script>
+  let d = 'M0 52';
+  for (let x = 0; x < 1200; x += 150) d += ` L${x+40} 52 L${x+50} 45 L${x+60} 52 L${x+70} 52 L${x+76} 60 L${x+84} 10 L${x+92} 80 L${x+98} 52 L${x+112} 52 L${x+122} 42 L${x+134} 52 L${x+150} 52`;
+  document.getElementById('trace').setAttribute('d', d);
+
+  const regels = [
+    ['c', '$ whoami'], ['', 'doctor by day, hacker by night'],
+    ['c', '$ decrypt card --key \u2665\uFE0E'], ['', 'key accepted'],
+    ['c', '$ diagnose'], ['', 'curiosity: chronic, and contagious'], ['h', 'treatment: 1x reward, stat!']
+  ];
+  const log = document.getElementById('log');
+  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (async () => {
+    for (const [k, t] of regels) {
+      const s = document.createElement('span'); s.className = k; log.append(s, '\n');
+      if (stil || k !== 'c') s.textContent = t;
+      else for (const l of t) { s.textContent += l; await new Promise(r => setTimeout(r, 28)); }
+      if (!stil) await new Promise(r => setTimeout(r, 260));
+    }
+  })();
+
   const knop = document.getElementById('open');
   const id = [...'QcXgW9w4wQd'].reverse().join('');
   let speler;
